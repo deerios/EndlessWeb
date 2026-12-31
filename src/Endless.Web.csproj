@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+
+  <!-- EndlessCore's client in a page that needs no host of its own. How raylib gets into the page is taken from EndlessCore.Client.Browser,
+       and explained there. Needs `dotnet workload install wasm-tools`. -->
+  <PropertyGroup>
+    <RootNamespace>Endless.Web</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- raylib is linked into the runtime. -->
+    <WasmBuildNative>true</WasmBuildNative>
+    <!-- Compiled ahead of time. Interpreted, a frame of the game takes longer than a screen shows it (measured with
+         tools/browser-benchmark.mjs). It makes the build take minutes. -p:RunAOTCompilation=false leaves it out. -->
+    <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">true</RunAOTCompilation>
+    <!-- Only what .NET itself has too much of. Tomlyn and the setup look at the records while they run, and trimming more would take
+         their properties away. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- The client also has the ways of the desktop, which nothing calls here. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- raylib has such instructions. See TakeFeatureNoteOut. -->
+    <EmccExtraCFlags>$(EmccExtraCFlags) -mnontrapping-fptoint</EmccExtraCFlags>
+    <!-- Taking the debug symbols out is a separate step that doesn't know those instructions. The linker leaves them out instead. -->
+    <WasmNativeStrip>false</WasmNativeStrip>
+    <WasmNativeDebugSymbols>false</WasmNativeDebugSymbols>
+    <!-- GitHub Pages compresses by itself. -->
+    <CompressionEnabled>false</CompressionEnabled>
+    <EmccExtraLDFlags>$(EmccExtraLDFlags) -sUSE_GLFW=3 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1</EmccExtraLDFlags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(Core)/src/EndlessCore.Client/**/*.cs" LinkBase="Client"
+             Exclude="$(Core)/src/EndlessCore.Client/bin/**;$(Core)/src/EndlessCore.Client/obj/**;$(Core)/src/EndlessCore.Client/Program.cs" />
+    <Compile Include="$(Core)/src/EndlessCore.Client.Browser/PageAudio.cs;$(Core)/src/EndlessCore.Client.Browser/PageStream.cs" LinkBase="Client" />
+    <!-- Two windows of the library's own program, which the launcher has too. -->
+    <Compile Include="$(Designer)/Endless.Designer.Show/ListWindow.cs;$(Designer)/Endless.Designer.Show/NoticeWindow.cs" LinkBase="Show" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(Core)/src/EndlessCore/EndlessCore.csproj" />
+    <ProjectReference Include="$(Core)/src/EndlessCore.VanillaAssets/EndlessCore.VanillaAssets.csproj" />
+    <ProjectReference Include="$(Core)/src/EndlessCore.VanillaProtocol/EndlessCore.VanillaProtocol.csproj" />
+    <ProjectReference Include="$(Core)/src/EndlessCore.VanillaView/EndlessCore.VanillaView.csproj" />
+    <ProjectReference Include="$(Designer)/Endless.Designer.Making/Endless.Designer.Making.csproj" />
+    <ProjectReference Include="$(Designer)/Endless.Designer.Raylib/Endless.Designer.Raylib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MeltySynth" Version="2.4.1" />
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+    <PackageReference Include="StbImageWriteSharp" Version="1.16.7" />
+    <PackageReference Include="Tomlyn" Version="2.11.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Tomlyn" />
+    <!-- .NET 10.0.15's compiler crashes on it (an assertion in sgen-alloc.c). It only leads to raylib, so it hardly matters. -->
+    <_AOT_InternalForceInterpretAssemblies Include="Raylib-cs.dll" />
+  </ItemGroup>
+
+  <!-- raylib.a comes from a newer Emscripten than the one of .NET 10. It says it uses features that this one's wasm-opt has never
+       heard of, and the build fails. A copy without that note links and runs. -->
+  <Target Name="TakeFeatureNoteOut" AfterTargets="_SetupEmscripten" BeforeTargets="_PrepareForBrowserWasmBuildNative">
+    <ItemGroup>
+      <_NewerLibrary Include="@(NativeFileReference)" Condition="'%(Filename)%(Extension)' == 'raylib.a'" />
+      <NativeFileReference Remove="@(_NewerLibrary)" />
+      <NativeFileReference Include="$(IntermediateOutputPath)raylib.a" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Exec Command="&quot;$(EmscriptenUpstreamBinPath)llvm-objcopy&quot; --remove-section=target_features &quot;@(_NewerLibrary)&quot; &quot;$(IntermediateOutputPath)raylib.a&quot;" />
+  </Target>
+
+</Project>

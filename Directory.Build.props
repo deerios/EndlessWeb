@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- Both lie beside this folder. ENDLESSCORE says otherwise, for a branch that isn't merged yet. -->
+    <Core>$(ENDLESSCORE)</Core>
+    <Core Condition="'$(Core)' == ''">$(MSBuildThisFileDirectory)../EndlessCore</Core>
+    <Designer>$(MSBuildThisFileDirectory)../Endless.Designer/library</Designer>
+  </PropertyGroup>
+</Project>
