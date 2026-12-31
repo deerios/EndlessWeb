@@ -184,7 +184,7 @@ Copyright (c) 2014-2025 Ethan Moffat, under the MIT License above.
 
 == Also under the MIT License above ==
 
-EndlessCore and EOLib's protocol (Moffat.EndlessOnline.SDK), Copyright (c) Ethan Moffat
+Moffat.EndlessOnline.SDK, Copyright (c) Ethan Moffat
 MeltySynth, Copyright (c) Nobuaki Tanaka
 Tomlyn, Copyright (c) Alexandre Mutel (BSD 2-Clause: redistribution is permitted with this notice; provided "as is", without warranty)
 StbImageWriteSharp, public domain
