@@ -1,0 +1,45 @@
+{
+ "relay": "wss://endlessrelay-production.up.railway.app",
+ "files": [
+  {
+   "at": "/fonts/sans_09px.fnt",
+   "url": "fonts/sans_09px.fnt"
+  },
+  {
+   "at": "/fonts/sans_09px_0.png",
+   "url": "fonts/sans_09px_0.png"
+  },
+  {
+   "at": "/fonts/sans_11px.fnt",
+   "url": "fonts/sans_11px.fnt"
+  },
+  {
+   "at": "/fonts/sans_11px_0.png",
+   "url": "fonts/sans_11px_0.png"
+  },
+  {
+   "at": "/fonts/sans_13px.fnt",
+   "url": "fonts/sans_13px.fnt"
+  },
+  {
+   "at": "/fonts/sans_13px_0.png",
+   "url": "fonts/sans_13px_0.png"
+  },
+  {
+   "at": "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+   "url": "fonts/smooth.ttf"
+  },
+  {
+   "at": "/letters/dialog.png",
+   "url": "letters/dialog.png"
+  },
+  {
+   "at": "/letters/letters.json",
+   "url": "letters/letters.json"
+  },
+  {
+   "at": "/letters/screws.png",
+   "url": "letters/screws.png"
+  }
+ ]
+}
