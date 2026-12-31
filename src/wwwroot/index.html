@@ -8,7 +8,7 @@
   <style>
     html, body { margin: 0; height: 100%; background: #1d140b; color: #e6e6d6; font: 16px/1.5 system-ui, sans-serif; }
     canvas { position: fixed; top: 0; left: 0; image-rendering: pixelated; outline: none; }
-    #cover { position: relative; z-index: 1; min-height: 100%; box-sizing: border-box; padding: 2em 1em; display: grid; place-content: center; background: #1d140b; }
+    #cover { position: relative; z-index: 1; min-height: 100%; box-sizing: border-box; padding: 4em 1em; display: grid; place-content: center; background: #1d140b; }
     #cover[hidden], #welcome[hidden], #status:empty, #problem:empty, #last[hidden] { display: none; }
     #welcome { max-width: 30em; }
     h1 { margin: 0 0 .5em; font-size: 1.6em; color: #d4c486; }
@@ -20,6 +20,7 @@
     button:focus-visible { outline: 2px solid #d4c486; outline-offset: 2px; }
     small { color: #b5a98d; }
     a { color: #d4c486; }
+    footer { position: absolute; bottom: 1em; left: 0; right: 0; text-align: center; font-size: .85em; }
   </style>
 </head>
 <body>
@@ -28,13 +29,14 @@
     <div id="welcome" hidden>
       <h1>Play Endless Online in the browser</h1>
       <p id="problem" role="alert"></p>
-      <p>You need the original client, version 28. Its pictures and sounds belong to its makers, so they aren't on this page. Open the folder where you have it, and the page takes them from there.</p>
+      <p>You will need the original v28 client. Open the folder where you have it.</p>
       <p><button id="last" hidden>Use the files from last time</button><button id="open">Open the folder</button></p>
       <p><small>It is the folder with <b>gfx</b> in it. The browser may call this an upload, but the files stay on your computer. The page keeps a copy in this browser, so next time one click is enough. To use another folder, load the page again.</small></p>
-      <p><small>This is a fan project, not made by the makers of Endless Online. <a href="LICENSES.txt">What it is made of</a></small></p>
+      <p><small>This is a fan project, not made by the makers of Endless Online.</small></p>
       <input id="folder" type="file" webkitdirectory multiple hidden>
     </div>
     <div id="status" role="status">Loading…</div>
+    <footer><a href="https://github.com/deerios/EndlessWeb" target="_blank" rel="noopener">View on GitHub</a></footer>
   </div>
   <script type="module" src="main.js"></script>
 </body>
